@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Message Lifecycle Flow">
+  <defs>
+    <linearGradient id="flowBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1117"/>
+      <stop offset="100%" stop-color="#151925"/>
+    </linearGradient>
+    <marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6c5ce7"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="320" rx="16" fill="url(#flowBg)" stroke="#2a3145" stroke-width="1.5"/>
+
+  <text x="600" y="42" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="800" fill="#ffffff">End-to-End Message Lifecycle</text>
+  <text x="600" y="64" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" fill="#9aa3b8">What happens in milliseconds when you press Enter</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(36, 94)">
+    <rect x="0" y="0" width="194" height="190" rx="14" fill="#1e2433" stroke="#6c5ce7" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="15" fill="#6c5ce7"/>
+    <text x="30" y="35" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">1</text>
+    <text x="54" y="35" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">User Prompt</text>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">User submits text or</text>
+    <text x="16" y="86" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">clicks a suggestion chip.</text>
+    <rect x="16" y="106" width="162" height="66" rx="8" fill="#171b26" stroke="#2a3145"/>
+    <text x="24" y="125" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#a29bfe">POST /api/chat</text>
+    <text x="24" y="143" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#9aa3b8">{"message": "...",</text>
+    <text x="24" y="159" font-family="'Cascadia Code', Consolas, monospace" font-size="10" fill="#9aa3b8"> "temperature": 0.7}</text>
+  </g>
+
+  <line x1="234" y1="189" x2="264" y2="189" stroke="#6c5ce7" stroke-width="2.2" marker-end="url(#flowArrow)"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(270, 94)">
+    <rect x="0" y="0" width="194" height="190" rx="14" fill="#1e2433" stroke="#3b4461" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="15" fill="#6c5ce7"/>
+    <text x="30" y="35" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">2</text>
+    <text x="54" y="35" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Memory Update</text>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">Flask validates input</text>
+    <text x="16" y="86" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">and stores user turn.</text>
+    <rect x="16" y="106" width="162" height="66" rx="8" fill="#171b26" stroke="#2a3145"/>
+    <text x="24" y="126" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#8ef0b5">memory.add("user")</text>
+    <text x="24" y="144" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#9aa3b8">Trims history to last</text>
+    <text x="24" y="160" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#9aa3b8">10 messages max</text>
+  </g>
+
+  <line x1="468" y1="189" x2="498" y2="189" stroke="#6c5ce7" stroke-width="2.2" marker-end="url(#flowArrow)"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(504, 94)">
+    <rect x="0" y="0" width="194" height="190" rx="14" fill="#1e2433" stroke="#3b4461" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="15" fill="#6c5ce7"/>
+    <text x="30" y="35" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">3</text>
+    <text x="54" y="35" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Prompt Assembly</text>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">Prepends persona rules</text>
+    <text x="16" y="86" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">to recent chat context.</text>
+    <rect x="16" y="106" width="162" height="66" rx="8" fill="#171b26" stroke="#2a3145"/>
+    <text x="24" y="126" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#8cc8ff">[SYSTEM_PROMPT]</text>
+    <text x="24" y="144" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#e8eaf0">+ history[...10]</text>
+    <text x="24" y="160" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#9aa3b8">Sent to active client</text>
+  </g>
+
+  <line x1="702" y1="189" x2="732" y2="189" stroke="#6c5ce7" stroke-width="2.2" marker-end="url(#flowArrow)"/>
+
+  <!-- Step 4 -->
+  <g transform="translate(738, 94)">
+    <rect x="0" y="0" width="194" height="190" rx="14" fill="#1e2433" stroke="#2ecc71" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="15" fill="#2ecc71"/>
+    <text x="30" y="35" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f1117">4</text>
+    <text x="54" y="35" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Local Inference</text>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">Ollama or IBM MAX</text>
+    <text x="16" y="86" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">generates reply locally.</text>
+    <rect x="16" y="106" width="162" height="66" rx="8" fill="#171b26" stroke="#2a3145"/>
+    <text x="24" y="126" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#8ef0b5">localhost:11434</text>
+    <text x="24" y="144" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#9aa3b8">Model: llama3.2</text>
+    <text x="24" y="160" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#ffeaa7">Or demo fallback</text>
+  </g>
+
+  <line x1="936" y1="189" x2="966" y2="189" stroke="#6c5ce7" stroke-width="2.2" marker-end="url(#flowArrow)"/>
+
+  <!-- Step 5 -->
+  <g transform="translate(972, 94)">
+    <rect x="0" y="0" width="194" height="190" rx="14" fill="#1e2433" stroke="#6c5ce7" stroke-width="1.5"/>
+    <circle cx="30" cy="30" r="15" fill="#6c5ce7"/>
+    <text x="30" y="35" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff">5</text>
+    <text x="54" y="35" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Render Reply</text>
+    <text x="16" y="68" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">Saved to memory &amp;</text>
+    <text x="16" y="86" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#d0d5e2">rendered in chat UI.</text>
+    <rect x="16" y="106" width="162" height="66" rx="8" fill="#171b26" stroke="#2a3145"/>
+    <text x="24" y="126" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#c9c2ff">renderMarkdown()</text>
+    <text x="24" y="144" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#9aa3b8">Code blocks, inline</text>
+    <text x="24" y="160" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#9aa3b8">code, bold, XSS-safe</text>
+  </g>
+</svg>

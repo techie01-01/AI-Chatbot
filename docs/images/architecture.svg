@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Local AI Chatbot System Architecture Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1117"/>
+      <stop offset="100%" stop-color="#141824"/>
+    </linearGradient>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a29bfe"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2ecc71"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#54a0ff"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#feca57"/>
+    </marker>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="560" rx="18" fill="url(#archBg)" stroke="#2a3145" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="600" y="46" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="24" font-weight="800" fill="#ffffff">System Architecture — 100% Local Execution</text>
+  <text x="600" y="70" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" fill="#9aa3b8">All requests stay on localhost — zero external API calls, zero cloud data transmission</text>
+
+  <!-- Local Machine Boundary -->
+  <rect x="28" y="90" width="1144" height="422" rx="16" fill="#121621" stroke="#333c54" stroke-width="1.5" stroke-dasharray="8 6"/>
+  <rect x="376" y="498" width="448" height="28" rx="14" fill="#171b26" stroke="#2ecc71" stroke-width="1"/>
+  <text x="600" y="517" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" fill="#8ef0b5">YOUR LOCAL MACHINE · ZERO CLOUD · NO API KEYS · FULL PRIVACY</text>
+
+  <!-- ============ COLUMN 1: BROWSER UI ============ -->
+  <g transform="translate(56, 130)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="260" height="330" rx="14" fill="#1e2433" stroke="#6c5ce7" stroke-width="1.8"/>
+    <rect x="0" y="0" width="260" height="46" rx="14" fill="#2a2350"/>
+    <rect x="0" y="30" width="260" height="16" fill="#2a2350"/>
+    <text x="130" y="29" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Web Browser UI</text>
+
+    <text x="130" y="70" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="12" fill="#a29bfe">HTML · CSS · Vanilla JS</text>
+
+    <!-- Sub-items -->
+    <rect x="18" y="88" width="224" height="46" rx="8" fill="#171b26" stroke="#2a3145" stroke-width="1"/>
+    <text x="30" y="108" font-family="'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#e8eaf0">templates/index.html</text>
+    <text x="30" y="124" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#9aa3b8">Sidebar, chat feed, suggestion chips</text>
+
+    <rect x="18" y="146" width="224" height="46" rx="8" fill="#171b26" stroke="#2a3145" stroke-width="1"/>
+    <text x="30" y="166" font-family="'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#e8eaf0">static/js/script.js</text>
+    <text x="30" y="182" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#9aa3b8">Fetch API, Markdown &amp; typing dots</text>
+
+    <rect x="18" y="204" width="224" height="46" rx="8" fill="#171b26" stroke="#2a3145" stroke-width="1"/>
+    <text x="30" y="224" font-family="'Cascadia Code', Consolas, monospace" font-size="12" font-weight="700" fill="#e8eaf0">static/css/style.css</text>
+    <text x="30" y="240" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#9aa3b8">Responsive dark theme &amp; animations</text>
+
+    <!-- Feature badges -->
+    <rect x="18" y="268" width="106" height="24" rx="12" fill="#2a2350"/>
+    <text x="71" y="284" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#c9c2ff">Model Picker</text>
+    <rect x="134" y="268" width="108" height="24" rx="12" fill="#2a2350"/>
+    <text x="188" y="284" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#c9c2ff">Temp Slider</text>
+  </g>
+
+  <!-- Arrow Browser <-> Flask -->
+  <line x1="322" y1="265" x2="412" y2="265" stroke="#a29bfe" stroke-width="2.2" marker-end="url(#arrowPurple)"/>
+  <line x1="412" y1="315" x2="322" y2="315" stroke="#a29bfe" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowPurple)"/>
+  <text x="367" y="245" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#c9c2ff">POST /api/chat</text>
+  <text x="367" y="259" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#9aa3b8">/models · /health</text>
+  <text x="367" y="335" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#9aa3b8">JSON reply</text>
+
+  <!-- ============ COLUMN 2: FLASK BACKEND ============ -->
+  <g transform="translate(420, 118)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="320" height="354" rx="14" fill="#1e2433" stroke="#a29bfe" stroke-width="1.8"/>
+    <rect x="0" y="0" width="320" height="48" rx="14" fill="#252c40"/>
+    <rect x="0" y="32" width="320" height="16" fill="#252c40"/>
+    <text x="160" y="29" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Flask Backend (app.py)</text>
+
+    <text x="160" y="70" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="12" fill="#8ef0b5">http://127.0.0.1:5000</text>
+
+    <!-- Route badges -->
+    <rect x="18" y="84" width="284" height="34" rx="8" fill="#131722" stroke="#2a3145" stroke-width="1"/>
+    <text x="160" y="105" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#c7d0e0">/  ·  /api/chat  ·  /api/models  ·  /api/health  ·  /api/clear</text>
+
+    <!-- Module 1: Memory -->
+    <rect x="18" y="132" width="284" height="60" rx="10" fill="#171b26" stroke="#3b4461" stroke-width="1"/>
+    <circle cx="34" cy="153" r="5" fill="#6c5ce7"/>
+    <text x="48" y="157" font-family="'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#ffffff">chatbot/memory.py</text>
+    <text x="30" y="177" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" fill="#9aa3b8">ConversationMemory — sliding window (10 msgs)</text>
+
+    <!-- Module 2: Prompts -->
+    <rect x="18" y="204" width="284" height="60" rx="10" fill="#171b26" stroke="#3b4461" stroke-width="1"/>
+    <circle cx="34" cy="225" r="5" fill="#2ecc71"/>
+    <text x="48" y="229" font-family="'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#ffffff">chatbot/prompts.py</text>
+    <text x="30" y="249" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" fill="#9aa3b8">SYSTEM_PROMPT — assistant persona &amp; tone</text>
+
+    <!-- Module 3: LLM Client -->
+    <rect x="18" y="276" width="284" height="62" rx="10" fill="#171b26" stroke="#6c5ce7" stroke-width="1.2"/>
+    <circle cx="34" cy="297" r="5" fill="#54a0ff"/>
+    <text x="48" y="301" font-family="'Cascadia Code', Consolas, monospace" font-size="12.5" font-weight="700" fill="#ffffff">chatbot/llm_client.py</text>
+    <text x="30" y="321" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" fill="#9aa3b8">get_client() factory via LLM_PROVIDER in .env</text>
+  </g>
+
+  <!-- Branching Arrows Flask -> Engines -->
+  <!-- To Ollama -->
+  <path d="M 740 240 C 786 240, 786 185, 834 185" fill="none" stroke="#2ecc71" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  <text x="787" y="176" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#8ef0b5">default</text>
+
+  <!-- To IBM MAX -->
+  <path d="M 740 305 C 786 305, 786 312, 834 312" fill="none" stroke="#54a0ff" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+  <text x="787" y="297" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#8cc8ff">optional</text>
+
+  <!-- To Demo Mode -->
+  <path d="M 740 365 C 786 365, 786 432, 834 432" fill="none" stroke="#feca57" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowAmber)"/>
+  <text x="787" y="423" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#ffeaa7">offline</text>
+
+  <!-- ============ COLUMN 3: LLM BACKENDS ============ -->
+  <!-- Ollama Box -->
+  <g transform="translate(842, 118)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="302" height="128" rx="14" fill="#1e2433" stroke="#2ecc71" stroke-width="1.6"/>
+    <rect x="14" y="14" width="76" height="22" rx="11" fill="#173a29"/>
+    <text x="52" y="29" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#2ecc71">DEFAULT</text>
+    <text x="100" y="30" font-family="'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">Ollama Local LLM</text>
+
+    <text x="16" y="58" font-family="'Cascadia Code', Consolas, monospace" font-size="12" fill="#8ef0b5">http://localhost:11434/api/chat</text>
+    <text x="16" y="82" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#9aa3b8">Runs open-source weights locally:</text>
+
+    <rect x="16" y="92" width="72" height="22" rx="6" fill="#171b26" stroke="#2a3145"/>
+    <text x="52" y="107" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#e8eaf0">llama3.2</text>
+    <rect x="94" y="92" width="64" height="22" rx="6" fill="#171b26" stroke="#2a3145"/>
+    <text x="126" y="107" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#e8eaf0">mistral</text>
+    <rect x="164" y="92" width="52" height="22" rx="6" fill="#171b26" stroke="#2a3145"/>
+    <text x="190" y="107" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#e8eaf0">phi3</text>
+    <rect x="222" y="92" width="64" height="22" rx="6" fill="#171b26" stroke="#2a3145"/>
+    <text x="254" y="107" text-anchor="middle" font-family="'Cascadia Code', Consolas, monospace" font-size="11" fill="#e8eaf0">gemma2</text>
+  </g>
+
+  <!-- IBM MAX Box -->
+  <g transform="translate(842, 260)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="302" height="108" rx="14" fill="#1e2433" stroke="#54a0ff" stroke-width="1.6"/>
+    <rect x="14" y="14" width="78" height="22" rx="11" fill="#172d4a"/>
+    <text x="53" y="29" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#54a0ff">MAX MODE</text>
+    <text x="102" y="30" font-family="'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#ffffff">IBM MAX (Docker)</text>
+
+    <text x="16" y="58" font-family="'Cascadia Code', Consolas, monospace" font-size="12" fill="#8cc8ff">POST /model/predict</text>
+    <text x="16" y="82" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#9aa3b8">Switch via LLM_PROVIDER=max in .env</text>
+  </g>
+
+  <!-- Demo Fallback Box -->
+  <g transform="translate(842, 382)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="302" height="90" rx="14" fill="#1e2433" stroke="#feca57" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <rect x="14" y="14" width="78" height="22" rx="11" fill="#3a3118"/>
+    <text x="53" y="29" text-anchor="middle" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700" fill="#feca57">FALLBACK</text>
+    <text x="102" y="30" font-family="'Segoe UI', system-ui, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Graceful Demo Mode</text>
+    <text x="16" y="58" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#9aa3b8">Returns guided setup instructions if no</text>
+    <text x="16" y="76" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#9aa3b8">backend is reachable — UI never crashes.</text>
+  </g>
+</svg>

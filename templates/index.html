@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI Chatbot — MAX + Open-Source LLM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🤖</div>
+        <div>
+          <h1>Local AI Chatbot</h1>
+          <p>MAX + Open-Source LLM</p>
+        </div>
+      </div>
+
+      <button id="newChatBtn" class="btn-primary">＋ New Chat</button>
+
+      <div class="settings">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="">llama3.2 (default)</option>
+        </select>
+
+        <label for="tempRange">
+          Creativity (temperature)
+          <span id="tempValue">0.7</span>
+        </label>
+        <input type="range" id="tempRange" min="0" max="1" step="0.1" value="0.7" />
+
+        <div class="status-box">
+          <span id="statusDot" class="dot offline"></span>
+          <span id="statusText">Checking LLM…</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>🔒 100% private — runs on your computer.<br />No API key needed.</p>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN CHAT AREA ============ -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <h2>💬 Chat</h2>
+        <span class="badge">Offline · Local LLM</span>
+      </header>
+
+      <!-- Messages appear here -->
+      <div id="messages" class="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">👋</div>
+          <h3>Hi! I'm your local AI assistant</h3>
+          <p>Ask me anything — I run entirely on your computer using an open-source LLM.</p>
+          <div class="suggestions">
+            <button class="chip">Explain what a local LLM is</button>
+            <button class="chip">Write a Python function to reverse a string</button>
+            <button class="chip">Give me 5 study tips</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input box -->
+      <form id="chatForm" class="input-bar">
+        <textarea
+          id="userInput"
+          rows="1"
+          placeholder="Type your message…  (Enter to send, Shift+Enter for new line)"
+          autocomplete="off"
+        ></textarea>
+        <button type="submit" id="sendBtn" title="Send">➤</button>
+      </form>
+      <p class="hint">Local AI can make mistakes. Your chats never leave this device.</p>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
